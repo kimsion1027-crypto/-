@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>조합표</title>
+
+<style>
+
+body{
+font-family:sans-serif;
+margin:40px;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#f0f0f0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>조합표</h2>
+
+<table id="table">
+<thead></thead>
+<tbody></tbody>
+</table>
+
+<script>
+
+const sheetID="1KJ_W8rTZCmvu8cqufDoPqTeRhZX2F4mthVxksP4Nb7I"
+const sheetName="Sheet1"
+
+const url=`https://opensheet.elk.sh/${sheetID}/${sheetName}`
+
+fetch(url)
+.then(res=>res.json())
+.then(data=>{
+
+let tableHead=document.querySelector("#table thead")
+let tableBody=document.querySelector("#table tbody")
+
+let headers=Object.keys(data[0])
+
+let headRow="<tr>"
+headers.forEach(h=>{
+headRow+=`<th>${h}</th>`
+})
+headRow+="</tr>"
+
+tableHead.innerHTML=headRow
+
+let rows=""
+
+data.forEach(row=>{
+
+rows+="<tr>"
+
+headers.forEach(h=>{
+rows+=`<td>${row[h]}</td>`
+})
+
+rows+="</tr>"
+
+})
+
+tableBody.innerHTML=rows
+
+})
+
+</script>
+
+</body>
+</html>
